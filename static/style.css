@@ -1,0 +1,244 @@
+/* ===== ROOT ===== */
+:root {
+  --primary:#2563eb;
+  --secondary:#1d4ed8;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:16px;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  background: var(--bg);
+  color:#1f2937;
+  font-family: 'Poppins', Inter, system-ui, sans-serif;
+}
+
+.container-fluid {
+  max-width: 1200px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid #e2e8f0;
+}
+
+.nav-link {
+  color:#374151 !important;
+  font-weight:500;
+  border-radius:10px;
+  padding:6px 12px;
+  transition:all .25s ease;
+}
+
+.nav-link:hover {
+  background:#eff6ff;
+  color:#0f172a !important;
+}
+
+/* ===== HERO ===== */
+.homepage-hero {
+  padding:3rem 0;
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  background: linear-gradient(135deg,#0f172a,#1d4ed8,#2563eb);
+}
+
+.hero-bg {
+  position:absolute;
+  inset:0;
+  background: linear-gradient(270deg,#2563eb,#3b82f6,#60a5fa);
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-20%,-20%);}
+  100%{transform:translate(0,0);}
+}
+
+/* BLOBS */
+.hero-blob {
+  position:absolute;
+  border-radius:50%;
+  opacity:.4;
+  filter:blur(40px);
+  animation: float 10s ease-in-out infinite;
+}
+
+.blob-1 {width:220px;height:220px;background:#60a5fa;top:-40px;left:-30px;}
+.blob-2 {width:180px;height:180px;background:#3b82f6;bottom:-50px;right:-30px;}
+.blob-3 {width:160px;height:160px;background:#1e40af;top:40%;left:60%;}
+
+@keyframes float {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* HERO TEXT */
+.hero-title {
+  font-size:clamp(2.2rem,6vw,3.2rem);
+  font-weight:800;
+}
+
+.hero-subtitle {
+  color:rgba(255,255,255,.9);
+}
+
+/* BUTTON */
+.hero-btn {
+  border-radius:12px;
+  padding:.6rem 1.1rem;
+  transition:.3s ease;
+}
+
+.hero-btn:hover {
+  transform:translateY(-3px) scale(1.03);
+}
+
+/* ===== GLASS PANEL ===== */
+.glass-panel {
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;
+}
+
+/* ===== METRIC ===== */
+.metric-card {
+  text-align:center;
+  color:#fff;
+}
+
+.metric-card strong {
+  font-size:1.3rem;
+}
+
+/* ===== STAT CARDS ===== */
+.glass-stat {
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.3s ease;
+}
+
+.glass-stat:hover {
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+/* ===== BOOKING CARDS ===== */
+.booking-mini {
+  background:#fff;
+  border-radius:16px;
+  padding:1rem;
+  border:1px solid #e2e8f0;
+  box-shadow:0 8px 25px rgba(0,0,0,.06);
+  transition:.3s ease;
+}
+
+.booking-mini:hover {
+  transform:translateY(-5px);
+  box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+
+/* BADGES */
+.badge-approved {background:#dcfce7;color:#166534;}
+.badge-pending {background:#fef3c7;color:#92400e;}
+.badge-rejected {background:#fee2e2;color:#b91c1c;}
+
+/* ===== RESOURCE CARD ===== */
+.resource-card.premium-card {
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.3s ease;
+}
+
+.resource-card.premium-card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 25px 50px rgba(0,0,0,.18);
+}
+
+/* IMAGE */
+.resource-image-wrap {
+  height:160px;
+  overflow:hidden;
+}
+
+.resource-image {
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  transition:.4s ease;
+}
+
+.resource-card:hover .resource-image {
+  transform:scale(1.08);
+}
+
+/* CATEGORY */
+.category-badge {
+  background:#eef2ff;
+  color:#3730a3;
+  font-size:.7rem;
+  border-radius:999px;
+  padding:.25rem .6rem;
+}
+
+/* AVAILABILITY */
+.availability {
+  font-size:.75rem;
+  padding:.25rem .5rem;
+  border-radius:999px;
+  font-weight:600;
+}
+
+.availability.available {
+  background:#dcfce7;
+  color:#166534;
+}
+
+.availability.unavailable {
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+  background:#2563eb;
+  border:none;
+  border-radius:10px;
+  transition:.25s ease;
+}
+
+.btn-primary:hover {
+  background:#1e40af;
+  transform:scale(1.03);
+}
+
+/* ===== QUICK ACTION ===== */
+.quick-actions {
+  background:#fff;
+  border-radius:16px;
+  padding:1.5rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+/* ===== ANIMATION ===== */
+.animate-fade-up {
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp .6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}

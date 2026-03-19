@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.auth-page {min-height: calc(100vh - 100px); background: linear-gradient(180deg, #f7fbff 0%, #eef4ff 45%, #f8fafc 100%); padding: 2rem 0; animation: fadeIn .7s ease;}
+.auth-layout {max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: stretch;}
+.auth-card, .auth-aside {background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 14px 36px rgba(15,23,42,.08); padding:1.25rem;}
+.auth-aside {display:flex; flex-direction:column; justify-content:space-between; animation: slideInLeft .7s ease;}
+.auth-aside h2 {margin-bottom:.4rem; font-weight:700; color:#1f2937;}
+.auth-aside p {margin-bottom:1rem; color:#475569; line-height:1.5;}
+.auth-aside ul {list-style:none; padding:0; margin:0;}
+.auth-aside li {margin-bottom:.45rem; color:#1f2937;}
+.auth-aside li:before {content:'✓'; color:#10b981; margin-right:.45rem;}
+.auth-card {animation: slideInRight .7s ease;}
+.auth-card h3 {font-size:1.55rem; margin-bottom:.3rem;}
+.auth-card p.subtitle {color:#64748b; margin-bottom:1.1rem;}
+.form-control {border-radius:10px; border:1px solid #d1d5db; box-shadow:none; padding:.55rem .75rem; transition:.2s ease;}
+.form-control:focus {border-color:#4f46e5; box-shadow:0 0 0 .2rem rgba(79,70,229,.15);}
+.btn-primary {border-radius:10px; font-weight:600; background:linear-gradient(90deg,#4f46e5,#6366f1); border-color:#4f46e5;}
+.btn-primary:hover {transform:translateY(-1px); box-shadow: 0 8px 20px rgba(79,70,229,.22);}
+.auth-footer {font-size:.92rem; color:#475569; margin-top:1rem;}
+.auth-footer a {color:#4f46e5; font-weight:600;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideInLeft {from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInRight {from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+@media (max-width:900px){.auth-layout{grid-template-columns:1fr;}.auth-aside{order:1;}}
+</style>
+<div class="auth-page">
+  <div class="auth-layout">
+    <div class="auth-aside">
+      <div>
+        <h2>Secure login</h2>
+        <p>Sign in to access your bookings, manage your profile, and view exclusive offers.</p>
+        <ul>
+          <li>Quick access dashboard</li>
+          <li>Secure session encryption</li>
+          <li>Personalized booking history</li>
+        </ul>
+      </div>
+      <small style="color:#64748b;">Need help? <a href="/">Contact support</a></small>
+    </div>
+    <div class="auth-card">
+      <h3>Welcome back</h3>
+      <p class="subtitle">Log in to continue managing your reservations.</p>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input class="form-control" name="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required>
+        </div>
+        <button class="btn btn-primary w-100">Login</button>
+      </form>
+      <p class="auth-footer">Don't have an account? <a href="/accounts/register/">Register</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

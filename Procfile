@@ -1,0 +1,1 @@
+web: gunicorn resourcify.wsgi --log-file - --workers 3

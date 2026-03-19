@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-wrap mb-3">
+  <div class="hero-gradient"></div>
+  <div class="hero-blob a"></div>
+  <div class="hero-blob b"></div>
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="hero-pill">Resource Catalog</span>
+      <h1>Discover & Reserve Resources Fast</h1>
+      <p class="text-muted">Search, filter, and instantly book rooms, labs, and equipment.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0"><a class="btn btn-hero-primary" href="/bookings/create/"><i class="fa-solid fa-calendar-plus me-1"></i> Quick Booking</a></div>
+  </div>
+</section>
+
+<div class="filter-panel mb-3">
+  <form class="row g-2" method="get">
+    <div class="col-md-3"><input id="live-search" name="q" value="{{ query }}" class="form-control" placeholder="Search resources..." autofocus></div>
+    <div class="col-md-3"><select name="category" class="form-select"><option value="">All categories</option><option value="Room" {% if category == "Room" %}selected{% endif %}>Room</option><option value="Lab" {% if category == "Lab" %}selected{% endif %}>Lab</option><option value="Equipment" {% if category == "Equipment" %}selected{% endif %}>Equipment</option><option value="Projector" {% if category == "Projector" %}selected{% endif %}>Projector</option><option value="Other" {% if category == "Other" %}selected{% endif %}>Other</option></select></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Apply</button></div>
+    <div class="col-md-4 text-end"><small class="text-muted">Type to filter instantly in this view.</small></div>
+  </form>
+</div>
+
+<div id="resource-grid" class="row g-3">
+  {% for r in resources %}
+  <div class="col-xl-3 col-lg-4 col-md-6">
+    <div class="resource-card card h-100">
+      <div class="resource-image-wrap">
+        {% if r.image %}<img class="resource-image" src="{{ r.image.url }}" alt="{{ r.name }}"/>{% else %}<div class="resource-image placeholder"><i class="fa-solid fa-building fa-2x"></i></div>{% endif %}
+        <span class="status-badge {% if r.is_available %}available{% else %}unavailable{% endif %}">{{ r.is_available|yesno:'Available,Unavailable' }}</span>
+      </div>
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex justify-content-between mb-2"><div><h5>{{ r.name }}</h5><small class="text-muted">{{ r.category }}</small></div><span class="badge category-badge">{{ r.category }}</span></div>
+        <p class="text-muted mb-2">Capacity: {{ r.capacity }}</p>
+        <p class="text-muted mb-3">{{ r.description|truncatechars:90 }}</p>
+        <div class="mt-auto d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm flex-fill" href="/resources/{{ r.id }}/">View</a>
+          <a class="btn btn-primary btn-sm flex-fill" href="/bookings/create/?resource={{ r.id }}">Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-info">No resources found.</div></div>
+  {% endfor %}
+</div>
+
+<script>
+  const liveSearch = document.getElementById('live-search');
+  if (liveSearch) {
+    liveSearch.addEventListener('input', () => {
+      const filter = liveSearch.value.toLowerCase();
+      const cards = document.querySelectorAll('#resource-grid .resource-card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.parentElement.style.display = text.includes(filter) ? 'block' : 'none';
+      });
+    });
+  }
+</script>
+{% endblock %}

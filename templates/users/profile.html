@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.profile-page {min-height: calc(100vh - 100px); background: linear-gradient(180deg, #f8fbff, #eef4ff); padding:2rem 0; animation: fadeIn .6s ease;}
+.profile-card {max-width:720px; margin:0 auto; background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 14px 32px rgba(15,23,42,.1); padding:1.4rem; animation: slideInUp .6s ease;}
+.profile-card h3 {margin-bottom:.8rem; font-weight:700; color:#111827;}
+.form-control {border-radius:10px; border:1px solid #cbd5e1; box-shadow:none; padding:.55rem .75rem;}
+.btn-primary {border-radius:10px; background:linear-gradient(90deg,#4f46e5,#6366f1); border-color:#4f46e5; font-weight:600;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideInUp {from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+</style>
+<div class="profile-page">
+  <div class="profile-card">
+    <h3>Edit Profile</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary w-100">Save Profile</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

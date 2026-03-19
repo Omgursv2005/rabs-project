@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h3>Booking Calendar</h3><p class="text-muted">See upcoming booking schedules.</p></div><a class="btn btn-outline-secondary" href="/">Back to Dashboard</a></div>
+<div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>Date</th><th>Resource</th><th>User</th><th>Time</th><th>Status</th></tr></thead><tbody>{% for b in bookings %}<tr><td>{{ b.booking_date }}</td><td>{{ b.resource.name }}</td><td>{{ b.user.username }}</td><td>{{ b.start_time }} - {{ b.end_time }}</td><td><span class="badge status-{{ b.status|lower }}">{{ b.status }}</span></td></tr>{% empty %}<tr><td colspan="5" class="text-center">No bookings found.</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

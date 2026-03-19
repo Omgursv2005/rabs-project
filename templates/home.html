@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+:root { --primary:#2563eb; --surface:#ffffff; --muted:#6b7280; }
+.homepage-hero { background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 45%, #2563eb 100%); color:#fff; border-radius:24px; padding:2.2rem; position:relative; overflow:hidden; margin-bottom:1.3rem; }
+.hero-glow { position:absolute; width:340px; height:340px; border-radius:50%; background:rgba(59,130,246,.25); filter:blur(30px); top:-80px; right:-60px; z-index:0; }
+.hero-glow2 { position:absolute; width:260px; height:260px; border-radius:50%; background:rgba(14,165,233,.35); filter:blur(20px); bottom:-80px; left:-40px; z-index:0; }
+.homepage-hero h1 { position:relative; z-index:1; font-size:clamp(1.9rem,6vw,3rem); line-height:1.1; margin-bottom:.6rem; }
+.homepage-hero p { position:relative; z-index:1; color:rgba(255,255,255,.9); max-width:600px; }
+.cta-row { position:relative; z-index:1; margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap; }
+.btn { transition: transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.15); }
+.glass-panel { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:14px; backdrop-filter:blur(6px); overflow:hidden; animation:fadeInUp .45s ease both; }
+.glass-panel .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.glass-panel .stat { padding:.7rem; background:rgba(255,255,255,.07); border-radius:10px; }
+.stats-h1 { font-size:1.8rem; margin-bottom:.4rem; }
+@keyframes fadeInUp { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+.box { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:1rem; box-shadow:0 10px 25px rgba(0,0,0,.06); }
+.box h3 { margin:0; font-size:1rem; color:#111827; }
+.button-secondary { background:#f8fafc; border:1px solid #dbeafe; color:#1d4ed8; border-radius:10px; padding:.45rem .9rem; text-decoration:none; font-weight:600; }
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:1rem; }
+.feature { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:.9rem; animation:fadeInUp .45s ease both; }
+.feature h5{margin:.2rem 0 .4rem;}
+.feature p{margin:0; color:#6b7280; font-size:.92rem;}
+@keyframes fadeInUp { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+</style>
+
+<section class="homepage-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div>
+    <small style="color:#bfdbfe; letter-spacing:.12em; font-size:.74rem;">BOOKING PLATFORM</small>
+    <h1>Modern Resource Booking for Teams & Institutions</h1>
+    <p>One unified system for searching resources, submitting booking requests, approval workflows, and premium analytics.</p>
+    <div class="cta-row">
+      {% if user.is_authenticated %}
+        <a href="/resources/" class="btn btn-light btn-lg">Explore Resources</a>
+        <a href="/bookings/create/" class="btn btn-outline-light btn-lg">Book Resource</a>
+      {% else %}
+        <a href="/accounts/login/" class="btn btn-light btn-lg">Explore Resources</a>
+        <a href="/accounts/login/" class="btn btn-outline-light btn-lg">Book Resource</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="glass-panel mt-4 p-3">
+    <div class="stats">
+      <div class="stat"><div class="stats-h1">{{ total_users }}</div><div style="color:#e2e8f0;">Users</div></div>
+      <div class="stat"><div class="stats-h1">{{ total_resources }}</div><div style="color:#e2e8f0;">Resources</div></div>
+      <div class="stat"><div class="stats-h1">{{ total_bookings }}</div><div style="color:#e2e8f0;">Bookings</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="box">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem;"><div><h3 style="margin:0;">What you can do</h3><p style="margin:.3rem 0 0; color:#6b7280;">Pro workflow with approvals and reporting.</p></div>{% if user.is_authenticated %}<a href="/dashboard/" class="button-secondary">Go to Dashboard</a>{% else %}<a href="/accounts/login/" class="button-secondary">Login to Dashboard</a>{% endif %}</div>
+  <div class="feature-grid">
+    <div class="feature"><h5>Live Availability</h5><p>Instantly check which resources are free now.</p></div>
+    <div class="feature"><h5>Smart Approvals</h5><p>Admin can approve/reject and keep users notified.</p></div>
+    <div class="feature"><h5>PDF Reports</h5><p>Generate booking reports with one click.</p></div>
+    <div class="feature"><h5>User Console</h5><p>Track your booking statuses in one place.</p></div>
+  </div>
+</section>
+
+<section class="box" style="margin-top:1rem;">
+  <h3>Top Resources</h3>
+  <div class="resource-grid">
+    {% for r in resources %}
+      <div class="box">
+        <div style="font-weight:700;">{{ r.name }}</div>
+        <small style="color:#6b7280;">{{ r.category }} · Capacity {{ r.capacity }}</small>
+        <p style="margin:.4rem 0; color:#374151;">{{ r.description|default:'No description available'|truncatechars:80 }}</p>
+        <a href="/bookings/create/?resource={{ r.id }}" class="button-secondary">Book now</a>
+      </div>
+    {% empty %}
+      <div class="box">No resources yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

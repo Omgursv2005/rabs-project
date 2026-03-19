@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="homepage-hero" style="background: linear-gradient(130deg, #0f172a, #2563eb, #22d3ee);">
+  <div class="hero-bg"></div>
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+  <div class="container py-4 text-white">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+      <div>
+        <small class="hero-pill">User Dashboard</small>
+        <h1 class="hero-title">Welcome back, {{ user.first_name|default:user.username }}!</h1>
+        <p class="hero-subtitle">Book resources, track your requests, and manage your schedule in one place.</p>
+      </div>
+      <div class="text-end">
+        <a href="/resources/" class="btn btn-light btn-sm">Browse Resources</a>
+        <a href="/bookings/create/" class="btn btn-outline-light btn-sm">New Booking</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row g-3 mt-3">
+  <div class="col-md-3"><div class="stat-card p-3 bg-white"><small class="text-muted">Total Resources</small><h3>{{ total_resources }}</h3></div></div>
+  <div class="col-md-3"><div class="stat-card p-3 bg-white"><small class="text-muted">Total Requests</small><h3>{{ total_bookings }}</h3></div></div>
+  <div class="col-md-3"><div class="stat-card p-3 bg-white"><small class="text-muted">Approved</small><h3>{{ approved_bookings }}</h3></div></div>
+  <div class="col-md-3"><div class="stat-card p-3 bg-white"><small class="text-muted">Availability</small><h3>{{ availability_percent }}%</h3></div></div>
+</div>
+<div class="row g-3 mt-3">
+  <div class="col-lg-8"><div class="card p-3"><h6>Your recent bookings</h6><div class="list-group list-group-flush">{% for b in recent_bookings %}<div class="list-group-item d-flex justify-content-between"><div><strong>{{ b.resource.name }}</strong><br><small class="text-muted">{{ b.booking_date }} {{ b.start_time }} - {{ b.end_time }}</small></div><span class="badge status-{{ b.status|lower }}">{{ b.status }}</span></div>{% empty %}<p class="text-muted">No bookings yet.</p>{% endfor %}</div></div></div>
+  <div class="col-lg-4"><div class="card p-3"><h6>Quick actions</h6><a href="/bookings/create/" class="btn btn-primary btn-sm w-100 mb-2">New Booking</a><a href="/bookings/my/" class="btn btn-outline-primary btn-sm w-100">My Bookings</a></div></div>
+</div>
+{% endblock %}

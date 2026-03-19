@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row align-items-center mb-4">
+  <div class="col-md-8">
+    <h1 class="dashboard-title mb-1">Hi {{ user.first_name|default:user.username }}, manage bookings effortlessly</h1>
+    <p class="text-muted">Modern resource allocation analytics and booking insights.</p>
+  </div>
+  <div class="col-md-4 text-md-end">
+    <a class="btn btn-primary btn-sm me-2" href="/bookings/create/"><i class="fa-solid fa-calendar-plus"></i> Quick Booking</a>
+    <a class="btn btn-outline-secondary btn-sm" href="/dashboard/"><i class="fa-solid fa-chart-line"></i> Insights</a>
+    <a class="btn btn-outline-secondary btn-sm" href="/calendar/"><i class="fa-regular fa-calendar"></i> Calendar</a>
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-3 col-md-6">
+    <div class="stat-card card border-0 shadow-sm p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2"><div><small class="text-muted">Total Users</small><h3 class="mb-0">{{ total_users }}</h3></div><i class="fa-solid fa-users fa-2x text-primary"></i></div>
+      <div class="text-success small">▲ Stable growth</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="stat-card card border-0 shadow-sm p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2"><div><small class="text-muted">Resources</small><h3 class="mb-0">{{ total_resources }}</h3></div><i class="fa-solid fa-boxes-stacked fa-2x text-info"></i></div>
+      <div class="text-success small">● 100% availability</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="stat-card card border-0 shadow-sm p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2"><div><small class="text-muted">Bookings</small><h3 class="mb-0">{{ total_bookings }}</h3></div><i class="fa-solid fa-book-open fa-2x text-warning"></i></div>
+      <div class="text-success small">● Data updated now</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="stat-card card border-0 shadow-sm p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2"><div><small class="text-muted">Active Bookings</small><h3 class="mb-0">{{ active_bookings }}</h3></div><i class="fa-solid fa-check-circle fa-2x text-success"></i></div>
+      <div class="text-success small">● Approved bookings</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="stat-card card border-0 shadow-sm p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2"><div><small class="text-muted">Resource Uptime</small><h3 class="mb-0">{{ availability_percent }}%</h3></div><i class="fa-solid fa-circle-check fa-2x text-info"></i></div>
+      <div class="text-info small">● Availability score</div>
+    </div>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2"><h5 class="mb-0">Recent Bookings</h5><a class="small text-primary" href="/bookings/manage/">View all</a></div>
+      <div class="list-group list-group-flush">
+        {% for b in recent_bookings %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <strong>{{ b.resource.name }}</strong><br>
+            <small class="text-muted">{{ b.booking_date }} • {{ b.start_time }} - {{ b.end_time }}</small>
+          </div>
+          <div class="text-end">
+            <small>{{ b.user.username }}</small><br>
+            <span class="badge status-{{ b.status|lower }}">{{ b.status }}</span>
+          </div>
+        </div>
+        {% empty %}
+        <div class="list-group-item text-center text-muted">No recent bookings.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2"><h5 class="mb-0">Activity Logs</h5><span class="small text-muted">Latest events</span></div>
+      <div class="list-group list-group-flush">
+        {% for l in logs %}
+        <div class="list-group-item py-2">
+          <small class="text-muted">{{ l.created_at|date:"Y-m-d H:i" }}</small><br>
+          {{ l.description }}
+        </div>
+        {% empty %}
+        <div class="list-group-item text-center text-muted">No activity yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

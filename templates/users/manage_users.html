@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.manage-page {min-height: calc(100vh - 100px); background: #f5f7ff; padding: 1.6rem 0; animation: fadeIn .65s ease;}
+.manage-panel {max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 14px 34px rgba(15,23,42,.08); padding: 1.2rem;}
+.manage-head {display:flex; justify-content:space-between; gap:.75rem; align-items:center; margin-bottom: 1rem;}
+.manage-head h3 {margin:0; font-size:1.35rem;}
+.table-container {overflow:auto;}
+.table th, .table td {vertical-align: middle;}
+.btn-primary, .btn-outline-secondary {border-radius: .45rem;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+</style>
+<div class="manage-page">
+  <div class="manage-panel">
+    <div class="manage-head">
+      <div>
+        <h3>User Management</h3>
+        <p class="text-secondary" style="margin:0; font-size:.92rem;">View and control user status across the platform.</p>
+      </div>
+      <a class="btn btn-sm btn-primary" href="/accounts/register/">Add User</a>
+    </div>
+    <div class="table-container">
+      <table class="table table-hover align-middle">
+        <thead class="table-light"><tr><th>Username</th><th>Email</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.username }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.date_joined|date:"Y-m-d" }}</td>
+              <td><span class="badge {% if u.is_active %}bg-success{% else %}bg-danger{% endif %}">{{ u.is_active|yesno:'Active,Inactive' }}</span></td>
+              <td>
+                {% if not u.is_superuser %}
+                  <a class="btn btn-sm btn-outline-secondary" href="/accounts/manage/{{ u.id }}/toggle/">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</a>
+                {% else %}
+                  <span class="badge bg-primary">Superuser</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
